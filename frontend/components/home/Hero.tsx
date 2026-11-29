@@ -5,11 +5,11 @@ import Image from 'next/image';
 export const Hero = () => {
     return (
         // Main wrapper: relative positioning, min-height, and dark background fallback
-        <section className="relative isolate min-h-screen w-full overflow-hidden px-6 py-24 lg:px-8">
+        <section className="relative isolate min-h-screen w-full overflow-hidden px-6 pt-24 pb-10 lg:px-8">
             {/* LightRays Background: absolute, covers entire screen, sits behind */}
             <div className="absolute inset-0 z-0 pointer-events-none">
                 <LightRays
-                    raysOrigin="top-center"
+                    raysOrigin="top-left"
                     raysColor="#FFE6A6"
                     raysSpeed={1}
                     lightSpread={0.5}
@@ -36,7 +36,7 @@ export const Hero = () => {
             </div>
 
             {/* Foreground Content: relative and z-10 to sit above the rays */}
-            <div className="relative z-10 main-layout">
+            <div className="relative z-10 main-layout pt-6">
                 <div className="text-center max-w-4xl mx-auto">
                     <h1 className="text-2xl md:text-4xl lg:text-6xl font-raleway font-medium text-neutral-900 dark:text-white">
                         Run Your Online Store <span className="hero-shimmer bg-clip-text text-transparent">Faster</span>.

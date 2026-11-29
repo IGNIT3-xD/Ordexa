@@ -1,62 +1,65 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import GooeyNav from "../ui/GooeyNav";
-import { useTranslations, useLocale } from "next-intl";
-import { useRouter, usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
 import { useTheme } from "next-themes";
-import { Sun, Moon, Globe, Menu, X } from "lucide-react";
+import { Code2, Menu, X } from "lucide-react";
 
-const items = [
-    { label: "Home", href: "#" },
-    { label: "Work", href: "#" },
-    { label: "About", href: "#" },
-    { label: "Contact", href: "#" },
-];
+import GooeyNav from "../ui/GooeyNav";
+import { ThemeToggle } from "../ui/ThemeToggle";
+import { LocaleSwitcher } from "../ui/LocaleSwitcher";
+import Link from "next/link";
 
-export const Navbar = () => {
-    const t = useTranslations("Navbar");
+const NAV_LABELS = {
+    en: ["Home", "About", "Skills", "Projects", "Contact"],
+    bn: ["হোম", "সম্পর্কে", "দক্ষতা", "প্রজেক্ট", "যোগাযোগ"],
+};
+
+const SECTIONS = ["hero", "about", "skills", "projects", "contact"];
+
+export function Navbar() {
     const locale = useLocale();
-    const router = useRouter();
-    const pathname = usePathname();
-    const { theme, setTheme } = useTheme();
+    const { resolvedTheme } = useTheme();
 
     const [mounted, setMounted] = useState(false);
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
 
     useEffect(() => setMounted(true), []);
 
-    const toggleLanguage = () => {
-        const nextLocale = locale === "en" ? "bn" : "en";
-        const newPath = pathname.replace(`/${locale}`, `/${nextLocale}`);
-        router.push(newPath);
-    };
+    const labels =
+        NAV_LABELS[locale as keyof typeof NAV_LABELS] ?? NAV_LABELS.en;
 
-    // Reusable glass styles for both desktop pills and mobile menu
-    const pillClasses = "flex items-center gap-2 rounded-full p-1.5 px-4 backdrop-blur-[20px] backdrop-saturate-[1.6] border transition-colors duration-300";
-    const themeClasses = theme === "dark"
-        ? "bg-[rgba(38,35,46,0.66)] border-[rgba(255,255,255,0.08)] text-white shadow-[0_22px_44px_-20px_rgba(0,0,0,0.8)]"
-        : "bg-[rgba(240,240,243,0.8)] border-[rgba(24,24,27,0.07)] text-neutral-900 shadow-[0_22px_44px_-22px_rgba(24,24,27,0.3)]";
+    const items = SECTIONS.map((section, index) => ({
+        label: labels[index],
+        href: `/${locale}#${section}`,
+    }));
 
     return (
-        <>
-            <div className="fixed top-0 left-0 w-full z-50 pointer-events-none pt-6 px-6 flex justify-between items-center">
+        <header className="fixed inset-x-0 top-0 z-50 px-5 pt-5 sm:px-8">
+            <nav className="mx-auto flex w-full max-w-7xl items-center justify-between">
 
-                {/* Left: Logo */}
-                <div className={`pointer-events-auto ${pillClasses} ${themeClasses} h-12`}>
-                    <span className="font-heading font-bold text-lg tracking-wide">
-                        Ordexa<span className="text-orange-500">.</span>
+                {/* Logo */}
+                <Link
+                    href={`/${locale}`}
+                    aria-label="Go to homepage"
+                    className="flex items-center gap-2 text-foreground"
+                >
+                    <Code2 size={25} strokeWidth={2.2} color="#FF6900" />
+                    <span className="text-sm font-bold font-raleway tracking-tight">
+                        Ordexa
                     </span>
-                </div>
+                </Link>
 
-                {/* Center: GooeyNav (Desktop Only) */}
-                <div className="pointer-events-auto hidden md:block">
+                {/* Desktop Navigation */}
+                <div className="hidden md:flex items-center justify-center">
                     <GooeyNav
                         items={items}
-                        color="#FF6900"
                         initialActiveIndex={0}
-                        theme={theme === "dark" ? "dark" : "light"}
-                        size="md"
+                        theme={
+                            mounted && resolvedTheme === "light" ? "light" : "dark"
+                        }
+                        color="#FF6900"
+                        size="sm"
                         frame
                         particleCount={15}
                         spread={56}
@@ -65,61 +68,58 @@ export const Navbar = () => {
                         gooeyness={0.5}
                         wobble={0.5}
                         hoverEffect
-                        onChange={(index, item) => console.log(index, item.label)}
                     />
                 </div>
 
-                {/* Right: Toggles & Hamburger */}
-                <div className={`pointer-events-auto ${pillClasses} ${themeClasses} h-12 gap-1 md:gap-2`}>
-
-                    {/* Theme Toggle */}
-                    <button
-                        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                        className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
-                    >
-                        {mounted && (theme === "dark" ? <Sun size={18} /> : <Moon size={18} />)}
-                    </button>
-
-                    <div className="w-px h-4 bg-current opacity-20" />
-
-                    {/* Language Toggle */}
-                    <button
-                        onClick={toggleLanguage}
-                        className="flex items-center gap-1.5 p-1.5 px-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-sm font-semibold uppercase"
-                    >
-                        <Globe size={16} />
-                        <span className="hidden sm:block">{locale === "en" ? "BN" : "EN"}</span>
-                    </button>
-
-                    {/* Mobile Hamburger Button */}
-                    <button
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        className="md:hidden p-1.5 ml-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
-                    >
-                        {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-                    </button>
+                {/* Desktop Actions */}
+                <div className="hidden md:flex items-center gap-2">
+                    <ThemeToggle />
+                    <LocaleSwitcher />
                 </div>
-            </div>
 
-            {/* Mobile Menu Overlay */}
-            {isMobileMenuOpen && (
-                <div className="fixed inset-0 z-40 md:hidden pointer-events-none pt-24 px-6">
-                    <div
-                        className={`pointer-events-auto w-full rounded-3xl p-6 flex flex-col gap-4 ${themeClasses} border backdrop-blur-[20px]`}
-                    >
-                        {items.map((item, index) => (
-                            <a
-                                key={index}
-                                href={item.href}
-                                onClick={() => setIsMobileMenuOpen(false)}
-                                className="text-lg font-medium p-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
-                            >
-                                {item.label}
-                            </a>
-                        ))}
+                {/* Mobile Hamburger */}
+                <button
+                    type="button"
+                    onClick={() => setMenuOpen((prev) => !prev)}
+                    aria-label={menuOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={menuOpen}
+                    aria-controls="mobile-navigation"
+                    className="flex size-10 items-center justify-center rounded-full border border-border bg-background/80 text-foreground backdrop-blur-md transition-colors hover:bg-muted md:hidden"
+                >
+                    {menuOpen ? <X size={21} /> : <Menu size={21} />}
+                </button>
+            </nav>
+
+            {/* Mobile Dropdown */}
+            <div
+                id="mobile-navigation"
+                className={`absolute left-5 right-5 top-[calc(100%+12px)] origin-top rounded-2xl border border-border bg-background/40 p-5 shadow-xl backdrop-blur-2xl transition-all duration-300 md:hidden ${menuOpen
+                    ? "visible translate-y-0 scale-100 opacity-100"
+                    : "invisible -translate-y-2 scale-95 opacity-0"
+                    }`}
+            >
+                <div className="flex flex-col gap-1">
+                    {items.map((item, index) => (
+                        <a
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setMenuOpen(false)}
+                            className="rounded-xl px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                        >
+                            {item.label}
+                        </a>
+                    ))}
+                </div>
+
+                <div className="my-4 border-t border-border" />
+
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                        <ThemeToggle />
+                        <LocaleSwitcher />
                     </div>
                 </div>
-            )}
-        </>
+            </div>
+        </header>
     );
-};
+}

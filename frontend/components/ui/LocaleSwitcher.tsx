@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useLocale } from "next-intl";
@@ -19,7 +20,7 @@ export function LocaleSwitcher() {
     <div
       role="group"
       aria-label="Language"
-      className="fixed top-4 right-4 z-50 flex items-center gap-1 rounded-full border border-border bg-background/80 p-1 shadow-sm backdrop-blur"
+      className="flex items-center gap-1 rounded-full border border-border bg-background p-1"
     >
       {routing.locales.map((candidate) => {
         const isActive = candidate === locale;
@@ -29,12 +30,14 @@ export function LocaleSwitcher() {
             key={candidate}
             type="button"
             lang={candidate}
-            onClick={() => router.replace(pathname, { locale: candidate })}
+            onClick={() =>
+              router.replace(pathname, { locale: candidate })
+            }
             aria-current={isActive ? "true" : undefined}
             className={cn(
-              "rounded-full px-3 py-1 text-sm font-medium transition-colors",
+              "rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
               isActive
-                ? "bg-primary text-primary-foreground"
+                ? "bg-orange-500 text-primary-foreground"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground"
             )}
           >
