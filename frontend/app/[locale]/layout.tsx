@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Raleway, Inter, Hind_Siliguri } from "next/font/google";
 import "../globals.css";
+
 import { cn } from "@/lib/utils";
 import { getMessages } from "next-intl/server";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
+
 import { routing } from "@/i18n/routing";
 import { Navbar } from "@/components/home/Navbar";
 import { ThemeProvider } from "@/components/ui/theme-provider";
@@ -53,7 +55,8 @@ export default async function RootLayout({
   }
 
   const messages = await getMessages();
-  const bodyFont = locale === "bn" ? "font-bangla" : "font-inter";
+
+  const isBangla = locale === "bn";
 
   return (
     <html
@@ -61,18 +64,18 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={cn(
         "h-full antialiased",
-        raleway.variable,
         inter.variable,
+        raleway.variable,
         hindSiliguri.variable,
-        bodyFont
+        isBangla ? "font-bangla" : "font-inter"
       )}
     >
       <body className="min-h-full">
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="system"
-            enableSystem
+            defaultTheme="dark"
+            enableSystem={false}
             disableTransitionOnChange
           >
             <Navbar />
