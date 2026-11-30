@@ -35,9 +35,8 @@ export function Navbar() {
     }));
 
     return (
-        <header className="fixed inset-x-0 top-0 z-50 px-5 pt-5 sm:px-8">
-            <nav className="mx-auto flex w-full max-w-7xl items-center justify-between">
-
+        <header className="fixed inset-x-0 top-0 z-50 py-5 ">
+            <nav className="mx-auto flex w-full main-layout items-center justify-between">
                 {/* Logo */}
                 <Link
                     href={`/${locale}`}
@@ -51,7 +50,7 @@ export function Navbar() {
                 </Link>
 
                 {/* Desktop Navigation */}
-                <div className="hidden md:flex items-center justify-center">
+                <div className="hidden md:flex items-center justify-center shadow-2xs rounded-full">
                     <GooeyNav
                         items={items}
                         initialActiveIndex={0}
