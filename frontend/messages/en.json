@@ -1,8 +1,11 @@
 {
-    "LandingPage": {
-        "title": "Manage Your Facebook Orders Effortlessly",
-        "subtitle": "The all-in-one dashboard for Bangladeshi fashion sellers.",
-        "login": "Login",
-        "getStarted": "Get Started"
+    "Hero": {
+        "title1": "Turn Facebook Chats into",
+        "title2": "Confirmed Orders.",
+        "title3": "Zero <Anim>Fake Orders.</Anim>",
+        "subtitle": "Stop juggling Messenger, spreadsheets, and courier dashboards. Ordexa centralizes your order forms, inventory, and Steadfast delivery tracking into one powerful workspace.",
+        "btnPrimary": "Get Started",
+        "btnSecondary": "Contact",
+        "trustText": "No credit card required. Setup in 2 minutes."
     }
 }
