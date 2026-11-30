@@ -1,12 +1,11 @@
 import { Hero } from '@/components/home/Hero';
-import { useTranslations } from 'next-intl';
+import { TrustedBy } from '@/components/home/TrustedBy';
 
 export default function HomePage() {
-  const t = useTranslations('LandingPage');
-
   return (
     <main className="flex min-h-screen flex-col">
       <Hero />
+      <TrustedBy />
     </main>
   );
 }

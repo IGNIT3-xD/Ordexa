@@ -146,6 +146,10 @@
     @apply text-[#151415ea] dark:text-[#b3b3ad]
   }
 
+  .heading{
+    @apply text-xl md:text-3xl lg:text-4xl font-raleway font-medium
+  }
+
   .primary-clr {
     @apply bg-orange-500
   }
@@ -233,21 +237,21 @@ html[lang="bn"] a {
   text-fill-color: transparent;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shimmer 4s linear infinite;
+  animation: shimmer 6s linear infinite;
 }
 
 .text-shimmer-orange-light {
   background: linear-gradient(to right,
       #ea580c 20%,
       /* Standard orange */
-      #ffedd5 40%,
+      #ffb95d 40%,
       /* Very light pale orange */
-      #ffedd5 60%,
+      rgb(163, 127, 90) 60%,
       #ea580c 80%);
   background-size: 200% auto;
   background-clip: text;
   text-fill-color: transparent;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shimmer 4s linear infinite;
+  animation: shimmer 6s linear infinite;
 }

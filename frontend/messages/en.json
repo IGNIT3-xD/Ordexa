@@ -7,5 +7,9 @@
         "btnPrimary": "Get Started",
         "btnSecondary": "Contact",
         "trustText": "No credit card required. Setup in 2 minutes."
+    },
+    "TrustedBy": {
+        "heading": "Works with the <Anim>tools</Anim> you already use",
+        "subheading": "Seamlessly integrate with Facebook Messenger, top courier services, and payment gateways."
     }
 }
