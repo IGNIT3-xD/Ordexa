@@ -23,8 +23,18 @@ export function Navbar() {
 
     const [mounted, setMounted] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => setMounted(true), []);
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 16);
+        };
+
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
     const labels =
         NAV_LABELS[locale as keyof typeof NAV_LABELS] ?? NAV_LABELS.en;
@@ -35,7 +45,12 @@ export function Navbar() {
     }));
 
     return (
-        <header className="fixed inset-x-0 top-0 z-50 py-5 ">
+        <header
+            className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled
+                ? "bg-background/10 py-4 backdrop-blur-md"
+                : "bg-transparent py-5"
+                }`}
+        >
             <nav className="mx-auto flex w-full main-layout items-center justify-between">
                 {/* Logo */}
                 <Link
@@ -92,21 +107,21 @@ export function Navbar() {
             {/* Mobile Dropdown */}
             <div
                 id="mobile-navigation"
-                className={`absolute left-5 right-5 top-[calc(100%+12px)] origin-top rounded-2xl border border-border bg-background/40 p-5 shadow-xl backdrop-blur-2xl transition-all duration-300 md:hidden ${menuOpen
+                className={`absolute left-5 right-5 top-[calc(100%+4px)] origin-top rounded-2xl border border-border bg-background/80 p-5 shadow-xl backdrop-blur-2xl transition-all duration-300 md:hidden ${menuOpen
                     ? "visible translate-y-0 scale-100 opacity-100"
                     : "invisible -translate-y-2 scale-95 opacity-0"
                     }`}
             >
                 <div className="flex flex-col gap-1">
                     {items.map((item, index) => (
-                        <a
+                        <Link
                             key={item.href}
                             href={item.href}
                             onClick={() => setMenuOpen(false)}
                             className="rounded-xl px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                         >
                             {item.label}
-                        </a>
+                        </Link>
                     ))}
                 </div>
 

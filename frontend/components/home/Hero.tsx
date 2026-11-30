@@ -1,6 +1,5 @@
 import { useTranslations } from 'next-intl';
 import LightRays from '../ui/LightRays';
-import { Button } from '../ui/button';
 import PrimaryButton from '../shared/PrimaryButton';
 import SecondaryButton from '../shared/SecondaryButton';
 
@@ -8,9 +7,9 @@ export const Hero = () => {
     const t = useTranslations('Hero');
 
     return (
-        <section className="relative isolate min-h-screen w-full overflow-hidden flex flex-col justify-end py-8">
+        <section className="relative w-full flex flex-col justify-end min-h-screen py-10">
             {/* LightRays Background */}
-            <div className="absolute inset-0 z-0 pointer-events-none">
+            {/* <div className="absolute inset-0 z-0 pointer-events-none">
                 <LightRays
                     raysOrigin="top-left"
                     raysColor="#FFE6A6"
@@ -36,7 +35,7 @@ export const Hero = () => {
                     intro
                     lightMode={false}
                 />
-            </div>
+            </div> */}
 
             <div className="relative z-10 text-left main-layout">
                 <h1 className="font-raleway font-medium text-3xl md:text-4xl lg:text-[42px] text-color mb-5 text-balance leading-[1.2]">
@@ -50,11 +49,11 @@ export const Hero = () => {
                     })}
                 </h1>
 
-                <p className="para-color font-light max-w-2xl mb-5 leading-relaxed">
+                <p className="para-color font-light text-sm md:text-[16px] max-w-2xl mb-5 leading-relaxed">
                     {t('subtitle')}
                 </p>
 
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div className="flex flex-row items-start gap-4">
                     <PrimaryButton btnText={t('btnPrimary')} href="/register" />
                     <SecondaryButton btnText={t('btnSecondary')} href="/login" />
                 </div>
