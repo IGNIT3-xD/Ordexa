@@ -146,7 +146,7 @@
     @apply text-[#151415ea] dark:text-[#b3b3ad]
   }
 
-  .heading{
+  .heading {
     @apply text-xl md:text-3xl lg:text-4xl font-raleway font-medium
   }
 
@@ -254,4 +254,33 @@ html[lang="bn"] a {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: shimmer 6s linear infinite;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-marquee-ltr {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr var(--marquee-duration, 32s) linear infinite;
+  will-change: transform;
+}
+
+.group:hover .animate-marquee-ltr {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-ltr {
+    animation-play-state: paused;
+  }
 }

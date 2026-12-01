@@ -1,112 +1,118 @@
-'use client'
-import React, { useState, useEffect } from 'react';
-import { cn } from '@/lib/utils';
-import { useMotionValue, animate, motion } from 'framer-motion';
-import useMeasure from 'react-use-measure';
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
+import { motion, useMotionValue } from "framer-motion";
+import useMeasure from "react-use-measure";
 
 export type InfiniteSliderProps = {
     children: React.ReactNode;
     gap?: number;
-    duration?: number;
-    durationOnHover?: number;
+    /** Pixels per second */
     speed?: number;
+    /** Pixels per second on hover */
     speedOnHover?: number;
-    direction?: 'horizontal' | 'vertical';
     reverse?: boolean;
+    pauseOnHover?: boolean;
     className?: string;
 };
 
+function wrap(min: number, max: number, value: number): number {
+    const range = max - min;
+    if (range <= 0) return min;
+    return ((((value - min) % range) + range) % range) + min;
+}
+
 export function InfiniteSlider({
     children,
-    gap = 16,
-    duration,
-    durationOnHover,
-    speed,
+    gap = 56,
+    speed = 36,
     speedOnHover,
-    direction = 'horizontal',
     reverse = false,
+    pauseOnHover = false,
     className,
 }: InfiniteSliderProps) {
-    const baseDuration = duration ?? speed ?? 25;
-    const hoverDuration = durationOnHover ?? speedOnHover;
-    const [currentDuration, setCurrentDuration] = useState(baseDuration);
-    const [ref, { width, height }] = useMeasure();
-    const translation = useMotionValue(0);
-    const [isTransitioning, setIsTransitioning] = useState(false);
-    const [key, setKey] = useState(0);
+    const [trackRef, { width: trackWidth }] = useMeasure();
+    const x = useMotionValue(0);
+
+    const speedRef = useRef(speed);
+    const hoverSpeedRef = useRef(speedOnHover);
+    const reverseRef = useRef(reverse);
+    const pauseRef = useRef(pauseOnHover);
+    const hoveredRef = useRef(false);
+    const cycleWidthRef = useRef(0);
+
+    const [isHovered, setIsHovered] = useState(false);
 
     useEffect(() => {
-        let controls: { stop: () => void } | undefined;
-        const size = direction === 'horizontal' ? width : height;
-        const contentSize = size + gap;
-        const from = reverse ? -contentSize / 2 : 0;
-        const to = reverse ? 0 : -contentSize / 2;
+        speedRef.current = speed;
+        hoverSpeedRef.current = speedOnHover;
+        reverseRef.current = reverse;
+        pauseRef.current = pauseOnHover;
+    }, [speed, speedOnHover, reverse, pauseOnHover]);
 
-        if (isTransitioning) {
-            controls = animate(translation, [translation.get(), to], {
-                ease: 'linear',
-                duration:
-                    currentDuration * Math.abs((translation.get() - to) / (contentSize || 1)),
-                onComplete: () => {
-                    setIsTransitioning(false);
-                    setKey((prevKey) => prevKey + 1);
-                },
-            });
-        } else {
-            controls = animate(translation, [from, to], {
-                ease: 'linear',
-                duration: currentDuration,
-                repeat: Infinity,
-                repeatType: 'loop',
-                repeatDelay: 0,
-                onRepeat: () => {
-                    translation.set(from);
-                },
-            });
-        }
+    useEffect(() => {
+        cycleWidthRef.current = trackWidth > 0 ? trackWidth + gap : 0;
+    }, [trackWidth, gap]);
 
-        return () => controls?.stop();
-    }, [
-        key,
-        translation,
-        currentDuration,
-        width,
-        height,
-        gap,
-        isTransitioning,
-        direction,
-        reverse,
-    ]);
+    useEffect(() => {
+        let rafId = 0;
+        let lastTime = performance.now();
 
-    const hoverProps = hoverDuration
-        ? {
-            onHoverStart: () => {
-                setIsTransitioning(true);
-                setCurrentDuration(hoverDuration);
-            },
-            onHoverEnd: () => {
-                setIsTransitioning(true);
-                setCurrentDuration(baseDuration);
-            },
-        }
-        : {};
+        const tick = (now: number) => {
+            const dt = Math.min((now - lastTime) / 1000, 0.1);
+            lastTime = now;
+
+            const cycle = cycleWidthRef.current;
+            const shouldPause = pauseRef.current && hoveredRef.current;
+            const currentSpeed =
+                hoveredRef.current && hoverSpeedRef.current
+                    ? hoverSpeedRef.current
+                    : speedRef.current;
+
+            if (cycle > 0 && !shouldPause && currentSpeed > 0) {
+                const dir = reverseRef.current ? 1 : -1;
+                const nextX = x.get() + dir * currentSpeed * dt;
+                x.set(wrap(-cycle, 0, nextX));
+            }
+
+            rafId = requestAnimationFrame(tick);
+        };
+
+        rafId = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(rafId);
+    }, [x]);
 
     return (
-        <div className={cn('overflow-hidden', className)}>
+        <div
+            className={cn("relative w-full overflow-hidden", className)}
+            onMouseEnter={() => {
+                hoveredRef.current = true;
+                setIsHovered(true);
+            }}
+            onMouseLeave={() => {
+                hoveredRef.current = false;
+                setIsHovered(false);
+            }}
+        >
             <motion.div
-                className="flex w-max"
-                style={{
-                    ...(direction === 'horizontal'
-                        ? { x: translation }
-                        : { y: translation }),
-                    gap: `${gap}px`,
-                    flexDirection: direction === 'horizontal' ? 'row' : 'column',
-                }}
-                ref={ref}
-                {...hoverProps}
+                style={{ x, gap: `${gap}px` }}
+                className="flex w-max items-center will-change-transform"
             >
-                {children}
-                {children}
+                <div
+                    ref={trackRef}
+                    style={{ gap: `${gap}px` }}
+                    className="flex shrink-0 items-center"
+                >
+                    {children}
+                </div>
+                <div
+                    aria-hidden="true"
+                    style={{ gap: `${gap}px` }}
+                    className="flex shrink-0 items-center"
+                >
+                    {children}
+                </div>
             </motion.div>
         </div>
     );

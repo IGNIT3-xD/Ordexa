@@ -1,59 +1,50 @@
-'use client'
-import { cn } from '@/lib/utils';
-import { HTMLMotionProps, motion } from 'framer-motion';
+"use client";
 
-export const GRADIENT_ANGLES = {
-    top: 0,
-    right: 90,
-    bottom: 180,
-    left: 270,
-};
+import { cn } from "@/lib/utils";
 
 export type ProgressiveBlurProps = {
-    direction?: keyof typeof GRADIENT_ANGLES;
+    direction?: "left" | "right";
     blurLayers?: number;
-    className?: string;
     blurIntensity?: number;
-} & HTMLMotionProps<'div'>;
+    className?: string;
+};
 
 export function ProgressiveBlur({
-    direction = 'bottom',
-    blurLayers = 8,
+    direction = "left",
+    blurLayers = 5,
+    blurIntensity = 1.2,
     className,
-    blurIntensity = 0.25,
-    ...props
 }: ProgressiveBlurProps) {
-    const layers = Math.max(blurLayers, 2);
-    const segmentSize = 1 / (blurLayers + 1);
+    const isLeft = direction === "left";
+    const gradientDir = isLeft ? "to right" : "to left";
 
     return (
-        <div className={cn('relative', className)}>
-            {Array.from({ length: layers }).map((_, index) => {
-                const angle = GRADIENT_ANGLES[direction];
-                const gradientStops = [
-                    index * segmentSize,
-                    (index + 1) * segmentSize,
-                    (index + 2) * segmentSize,
-                    (index + 3) * segmentSize,
-                ].map(
-                    (pos, posIndex) =>
-                        `rgba(255, 255, 255, ${posIndex === 1 || posIndex === 2 ? 1 : 0}) ${pos * 100}%`
-                );
+        <div
+            aria-hidden="true"
+            className={cn(
+                "pointer-events-none absolute top-0 bottom-0 z-10 w-24 sm:w-36",
+                isLeft ? "left-0" : "right-0",
+                className
+            )}
+        >
+            {Array.from({ length: blurLayers }).map((_, idx) => {
+                const step = (idx + 1) / blurLayers;
+                const blurPx = (step * step * blurIntensity * 4).toFixed(2);
+                const startPct = Math.max(0, (1 - step) * 85);
+                const endPct = Math.min(100, startPct + 35);
 
-                const gradient = `linear-gradient(${angle}deg, ${gradientStops.join(
-                    ', '
-                )})`;
+                const mask = `linear-gradient(${gradientDir}, rgba(0,0,0,1) ${startPct}%, rgba(0,0,0,0) ${endPct}%)`;
 
                 return (
-                    <motion.div
-                        key={index}
-                        className="pointer-events-none absolute inset-0 rounded-[inherit]"
+                    <div
+                        key={idx}
+                        className="absolute inset-0"
                         style={{
-                            maskImage: gradient,
-                            WebkitMaskImage: gradient,
-                            backdropFilter: `blur(${index * blurIntensity}px)`,
+                            backdropFilter: `blur(${blurPx}px)`,
+                            WebkitBackdropFilter: `blur(${blurPx}px)`,
+                            maskImage: mask,
+                            WebkitMaskImage: mask,
                         }}
-                        {...props}
                     />
                 );
             })}
