@@ -1,5 +1,4 @@
 import { useTranslations } from 'next-intl';
-import LightRays from '../ui/LightRays';
 import PrimaryButton from '../shared/PrimaryButton';
 import SecondaryButton from '../shared/SecondaryButton';
 
