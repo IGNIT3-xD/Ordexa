@@ -1,4 +1,5 @@
 import { Hero } from '@/components/home/Hero';
+import { HowItWorks } from '@/components/home/HowItWorks';
 import { TrustedBy } from '@/components/home/TrustedBy';
 
 export default function HomePage() {
@@ -6,6 +7,7 @@ export default function HomePage() {
     <main className="flex min-h-screen flex-col">
       <Hero />
       <TrustedBy />
+      <HowItWorks />
     </main>
   );
 }
