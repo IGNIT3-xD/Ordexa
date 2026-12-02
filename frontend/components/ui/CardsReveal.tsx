@@ -23,7 +23,7 @@ const PEEK = 24;
 const SCALE_STEP = 0.04;
 
 const toneClasses = {
-    "1": "bg-white text-[#18181b] dark:bg-[#121212] dark:text-white border border-black/5 dark:border-white/10",
+    "1": "bg-[#f4f4f5] text-[#18181b] dark:bg-[#18181b] dark:text-white border border-black/5 dark:border-white/10",
     "2": "bg-[#fff7ed] text-[#18181b] dark:bg-[#1c1005] dark:text-white border border-orange-500/20 dark:border-orange-500/30",
     "3": "bg-[#f4f4f5] text-[#18181b] dark:bg-[#18181b] dark:text-white border border-black/5 dark:border-white/10",
     "4": "bg-white text-[#18181b] dark:bg-[#121212] dark:text-white border border-black/5 dark:border-white/10",
@@ -77,7 +77,7 @@ export default function StackScroll({ cards }: Props) {
                 scrollTrigger: {
                     trigger: "#ss-stack",
                     start: "top bottom",
-                    end: "top 60%", // Changed to 60% so it finishes revealing earlier
+                    end: "top 60%",
                     scrub: 1,
                 }
             }
@@ -87,11 +87,11 @@ export default function StackScroll({ cards }: Props) {
         const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: "#ss-stack",
-                // 🚨 Pin when the top of the section is 20% down the screen
                 start: "top 20%",
-                // 🚨 Reduced the scroll length to make it snappier
-                end: () => `+=${cardEls.length * window.innerHeight * 0.5}`,
+                // 🚨 Reduced the scroll length to be snappier
+                end: () => `+=${cardEls.length * window.innerHeight * 0.4}`,
                 pin: true,
+                pinSpacing: true, // 🚨 CRITICAL: Removes the huge gap after the animation
                 scrub: true,
                 invalidateOnRefresh: true,
             },
@@ -105,7 +105,7 @@ export default function StackScroll({ cards }: Props) {
                 duration: 1.35
             }, i * 0.06);
         });
-        tl.to({}, { duration: 0.35 });
+        // 🚨 Removed empty tween to prevent dead scrolling
 
         /* Phase 2 */
         const flyAt = tl.duration();
@@ -131,7 +131,7 @@ export default function StackScroll({ cards }: Props) {
                 duration: 1,
             }, time);
         });
-        tl.to({}, { duration: 0.4 });
+        // 🚨 Removed empty tween to prevent dead scrolling
 
         const onResize = () => ScrollTrigger.refresh();
         window.addEventListener("resize", onResize);
@@ -151,7 +151,7 @@ export default function StackScroll({ cards }: Props) {
                 id="ss-stack"
                 className="relative w-ful flex justify-center overflow-hidden"
             >
-                <div className="relative w-full max-w-3xl mx-auto px-6">
+                <div className="relative w-full max-w-4xl mx-auto px-6">
                     <div className="relative w-full h-80 md:h-95">
                         {cards.map((c, i) => (
                             <article
