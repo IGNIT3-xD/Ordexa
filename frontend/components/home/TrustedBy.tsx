@@ -32,7 +32,7 @@ export function TrustedBy() {
     const t = useTranslations("TrustedBy");
 
     return (
-        <section className="main-layout py-8 md:py-12">
+        <section className="main-layout py-8">
             <div className="mb-12 text-center">
                 <h1 className="heading text-color mb-4">
                     {t.rich("heading", {
