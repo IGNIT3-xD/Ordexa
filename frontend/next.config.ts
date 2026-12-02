@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
         hostname: 'cdn.21st.dev',
         port: '',
       },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com'
+      }
     ],
   },
 };
