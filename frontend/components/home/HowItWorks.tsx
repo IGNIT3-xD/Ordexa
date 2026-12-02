@@ -43,7 +43,7 @@ export const HowItWorks = () => {
     ];
 
     return (
-        <section className="main-layout py-8 relative z-10">
+        <section className="main-layout pt-8 md:pt-12 z-10">
             <div className="text-center mb-8">
                 <h2 className="heading text-color mb-4">
                     {t.rich("heading", {
@@ -54,7 +54,7 @@ export const HowItWorks = () => {
                         ),
                     })}
                 </h2>
-                <p className="para-color font-inter font-light text-sm md:text-[16px]">
+                <p className="para-color para">
                     {t('subheading')}
                 </p>
             </div>

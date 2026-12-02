@@ -14,7 +14,7 @@
     },
     "HowItWorks": {
         "heading": "How Ordexa <Anim>Works</Anim>.",
-        "subheading": "From Facebook chat to customer delivery—automate your entire workflow in 5 simple steps.",
+        "subheading": "From Facebook chat to customer delivery - automate your entire workflow in 5 simple steps.",
         "steps": {
             "step1": {
                 "title": "Add Your Products",
@@ -36,6 +36,26 @@
                 "title": "Auto Tracking & Updates",
                 "description": "Customers receive automatic Messenger notifications and a unique tracking link to monitor their parcel until it arrives."
             }
+        }
+    },
+    "Features": {
+        "heading": "Everything you need to <Anim>scale</Anim>",
+        "subheading": "Stop paying for 5 different tools. Ordexa gives you everything to run your fashion business from one dashboard.",
+        "fraud": {
+            "title": "AI-Powered Fraud Checker",
+            "description": "Never lose money to fake COD orders again. Instantly check customer phone numbers against delivery history across Bangladesh."
+        },
+        "courier": {
+            "title": "1-Click Steadfast Booking",
+            "description": "No more manual data entry. Book couriers directly from your dashboard. We automatically sync tracking codes and delivery statuses."
+        },
+        "messenger": {
+            "title": "Automated Messenger Updates",
+            "description": "Send order confirmations, tracking links, and delivery updates to your customers on Facebook Messenger automatically."
+        },
+        "inventory": {
+            "title": "Real-time Inventory",
+            "description": "Track sizes, colors, and stock in real-time. Never oversell an item again with automatic stock deductions when orders are confirmed."
         }
     }
 }

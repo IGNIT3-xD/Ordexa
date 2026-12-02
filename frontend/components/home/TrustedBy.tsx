@@ -32,7 +32,7 @@ export function TrustedBy() {
     const t = useTranslations("TrustedBy");
 
     return (
-        <section className="main-layout py-8">
+        <section className="main-layout py-8 md:py-12">
             <div className="mb-12 text-center">
                 <h1 className="heading text-color mb-4">
                     {t.rich("heading", {
@@ -43,7 +43,7 @@ export function TrustedBy() {
                         ),
                     })}
                 </h1>
-                <p className="para-color font-light text-sm md:text-[16px]">{t("subheading")}</p>
+                <p className="para-color para">{t("subheading")}</p>
             </div>
 
             <BlurredMarquee logos={logos} />
