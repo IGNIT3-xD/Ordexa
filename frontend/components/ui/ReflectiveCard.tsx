@@ -1166,7 +1166,7 @@ const ReflectiveCard = ({
                 </div>
               )}
               <span
-                className="relative box-border mt-6 flex h-11 w-11 flex-none items-center justify-center"
+                className="relative box-border flex h-11 w-11 flex-none items-center justify-center"
                 style={TILE_STYLE}
               >
                 <span className="pointer-events-none absolute inset-0 rounded-[inherit]" style={TILE_RIM_STYLE} />
@@ -1174,11 +1174,11 @@ const ReflectiveCard = ({
               </span>
               <div className="mt-auto">
                 {name && (
-                  <h3 className="font-raleway m-0 text-lg mb-4 font-medium leading-[1.15] tracking-[-0.02em] [color:var(--rc-ink)] [text-wrap:balance]">
+                  <h3 className="font-raleway m-0 text-lg md:text-xl my-4 font-medium leading-[1.15] tracking-[-0.02em] [color:var(--rc-ink)] [text-wrap:balance]">
                     {name}
                   </h3>
                 )}
-                {role && <p className="mb-0 text-[14px] leading-[1.4] [color:var(--rc-muted)]">{role}</p>}
+                {role && <p className="pb-4 text-[14px] leading-[1.4] [color:var(--rc-muted)]">{role}</p>}
               </div>
             </>
           )}
