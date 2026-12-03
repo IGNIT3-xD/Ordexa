@@ -1174,7 +1174,7 @@ const ReflectiveCard = ({
               </span>
               <div className="mt-auto">
                 {name && (
-                  <h3 className="font-raleway m-0 text-lg md:text-xl my-4 font-medium leading-[1.15] tracking-[-0.02em] [color:var(--rc-ink)] [text-wrap:balance]">
+                  <h3 className="font-raleway text-color m-0 text-lg md:text-xl my-4 font-medium leading-[1.15] tracking-[-0.02em] [color:var(--rc-ink)] [text-wrap:balance]">
                     {name}
                   </h3>
                 )}

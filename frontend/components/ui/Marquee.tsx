@@ -114,7 +114,7 @@ type ProgressiveBlurProps = {
     className?: string;
 } & HTMLMotionProps<"div">;
 
-const ProgressiveBlur = memo(function ProgressiveBlur({
+export const ProgressiveBlur = memo(function ProgressiveBlur({
     direction = "bottom",
     blurLayers = 8,
     blurIntensity = 0.25,

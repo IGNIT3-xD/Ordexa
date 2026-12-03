@@ -1,56 +1,45 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { useTheme } from "next-themes"
-import { useEffect, useState } from "react"
-import TestimonialsReflectiveCard from '@/components/ui/TestimonialCard'
+import { TiltCard } from "@/components/motion/tilt-card"
+import { ProgressiveBlur } from '@/components/ui/Marquee'
 
 const TESTIMONIAL_KEYS = ["t1", "t2", "t3", "t4", "t5"] as const
 
 export const Testimonials = () => {
     const t = useTranslations("Testimonials")
-    const { resolvedTheme } = useTheme()
-    const [mounted, setMounted] = useState(false)
 
-    useEffect(() => setMounted(true), [])
-
-    const isDark = mounted ? resolvedTheme !== "light" : true
-
-    const makeCard = (key: string, webgl: boolean) => (
-        <TestimonialsReflectiveCard
+    const cards = TESTIMONIAL_KEYS.map(key => (
+        <TiltCard
             key={key}
-            quote={t(`${key}.quote`)}
-            name={t(`${key}.name`)}
-            role={t(`${key}.brand`)}
-            location={t(`${key}.location`)}
-            webcam={false}
-            enableWebGL={webgl}
-            tint={isDark ? "#322F3C" : "#ffffff"}
-            metalness={0.7}
-            roughness={0.3}
-            blurStrength={6}
-            shine={0.7}
-            glare={0.5}
-            grayscale={1}
-            warp={0.6}
-            warpScale={1}
-            bevel={2}
-            tiltStrength={12}
-            radius={16}
-            width={320}
-            height={380}
-            enableTilt={webgl}
-            intro={false}
-            theme={isDark ? "dark" : "light"}
-        />
-    )
+            className="w-75 shrink-0 rounded-2xl border border-white/15 bg-white/10 p-6 shadow-[0_8px_32px_-16px_rgb(0_0_0/0.35)] backdrop-blur-md backdrop-saturate-150 ring-1 ring-white/20 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-white/30 before:to-transparent md:w-85 dark:border-white/5 dark:bg-background/30 dark:ring-white/5"
+        >
+            <div className="flex h-full min-h-65 flex-col">
+                <div className="mb-3 flex gap-0.5" aria-label="5 out of 5 stars">
+                    {[0, 1, 2, 3, 4].map(star => (
+                        <span key={star} className="text-sm text-orange-500" aria-hidden="true">★</span>
+                    ))}
+                </div>
 
-    const primaryCards = TESTIMONIAL_KEYS.map(key => makeCard(key, true))
-    const duplicateCards = TESTIMONIAL_KEYS.map(key => makeCard(key, false))
+                <p className="flex-1 text-sm leading-relaxed para-color">
+                    &ldquo;{t(`${key}.quote`)}&rdquo;
+                </p>
+
+                <div className="mt-5 border-t border-border/50 pt-4 dark:border-white/10">
+                    <p className="font-raleway text-sm font-medium text-color">
+                        {t(`${key}.name`)}
+                    </p>
+                    <p className="mt-0.5 text-xs para-color">
+                        {t(`${key}.brand`)} · {t(`${key}.location`)}
+                    </p>
+                </div>
+            </div>
+        </TiltCard>
+    ))
 
     return (
         <section className="overflow-hidden py-8 md:py-12">
-            <div className="text-center main-layout">
+            <div className="text-center">
                 <h2 className="heading text-color mb-4">
                     {t.rich("heading", {
                         Anim: (chunks) => (
@@ -65,18 +54,29 @@ export const Testimonials = () => {
                 </p>
             </div>
 
-            <div className="group mt-8">
+            <div className="group relative mt-8">
                 <div
                     className="animate-marquee-ltr"
                     style={{ "--marquee-duration": "55s" } as React.CSSProperties}
                 >
                     <div className="flex shrink-0 gap-6 pr-6">
-                        {primaryCards}
+                        {cards}
                     </div>
                     <div className="flex shrink-0 gap-6 pr-6" aria-hidden="true">
-                        {duplicateCards}
+                        {cards}
                     </div>
                 </div>
+
+                <ProgressiveBlur
+                    direction="left"
+                    blurIntensity={1}
+                    className="pointer-events-none absolute top-0 left-0 z-10 h-full w-24 md:w-30"
+                />
+                <ProgressiveBlur
+                    direction="right"
+                    blurIntensity={1}
+                    className="pointer-events-none absolute top-0 right-0 z-10 h-full w-24 md:w-30"
+                />
             </div>
         </section>
     )
