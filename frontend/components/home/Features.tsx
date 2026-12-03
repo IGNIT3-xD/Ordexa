@@ -65,9 +65,9 @@ export const Features = () => {
                         tiltStrength={12}
                         radius={16}
                         width="100%"
-                        height={300}
+                        height={280}
                         enableTilt
-                        intro
+                        intro={false}
                         theme={isDark ? "dark" : "light"}
                     />
                 ))}

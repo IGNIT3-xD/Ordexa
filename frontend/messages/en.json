@@ -57,5 +57,39 @@
             "title": "Real-time Inventory",
             "description": "Track sizes, colors, and stock in real-time. Never oversell an item again with automatic stock deductions when orders are confirmed."
         }
+    },
+    "Testimonials": {
+        "heading": "<Anim>Trusted</Anim> by Modern Fashion Sellers",
+        "subheading": "Join the brands saving time, preventing fake orders, and delivering smiles across Bangladesh.",
+        "t1": {
+            "quote": "I used to lose hours tracking down sizes and colors in Messenger chats. Ordexa's custom order forms fixed that immediately. Now, my inventory is always accurate, and I save at least 4 hours every day.",
+            "name": "Nusrat Jahan",
+            "brand": "Thread & Style",
+            "location": "Dhaka"
+        },
+        "t2": {
+            "quote": "Cash-on-delivery fraud was eating up 20% of my revenue. The built-in FraudBD checker gives me a clear risk score before I confirm any order. My return rate dropped from 25% to almost zero.",
+            "name": "Fahim Rahman",
+            "brand": "Urban Fit BD",
+            "location": "Chattogram"
+        },
+        "t3": {
+            "quote": "Booking deliveries used to be a nightmare of copy-pasting addresses into Steadfast. Now, with one click, the order is booked, and the tracking ID is automatically sent to the customer on Messenger.",
+            "name": "Adnan Chowdhury",
+            "brand": "Luxe Attire",
+            "location": "Sylhet"
+        },
+        "t4": {
+            "quote": "Sending automated PDF invoices and real-time tracking links makes my small Facebook page look like a major enterprise. My customers constantly compliment how professional the experience feels.",
+            "name": "Farhana Akter",
+            "brand": "Elegance Collection",
+            "location": "Dhaka"
+        },
+        "t5": {
+            "quote": "I'm not a tech person, but Ordexa was incredibly easy to set up. The bilingual interface in Bangla makes it perfect for my team. It's the complete operating system my clothing business needed.",
+            "name": "Imran Hossain",
+            "brand": "Style Hub",
+            "location": "Rajshahi"
+        }
     }
 }
